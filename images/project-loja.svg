@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <rect fill="#a39b8b" width="600" height="400"/>
+  <rect x="150" y="120" width="300" height="200" rx="15" fill="none" stroke="#07020d" stroke-width="4" opacity="0.3"/>
+  <rect x="200" y="170" width="80" height="80" rx="10" fill="#5db7de" opacity="0.3"/>
+  <rect x="320" y="170" width="80" height="80" rx="10" fill="#5db7de" opacity="0.3"/>
+  <text x="300" y="350" font-family="sans-serif" font-size="24" fill="#07020d" text-anchor="middle" font-weight="bold">Loja MongoDB</text>
+  <text x="300" y="380" font-family="sans-serif" font-size="16" fill="#716a5c" text-anchor="middle">E-commerce com Node.js &amp; MongoDB</text>
+</svg>
