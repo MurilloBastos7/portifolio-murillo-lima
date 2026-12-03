@@ -4,6 +4,11 @@ E aí! Sou o **Murillo**, tenho 17 anos e tô cursando Desenvolvimento de Sistem
 
 ---
 
+## Site:
+https://sitemurillo.netlify.app/
+
+---
+
 ## A vibe do projeto
 
 É um **site de uma página só** (single page), direto ao ponto. Sem framework, sem build, sem `node_modules` pesado. Só HTML, CSS e JS puros — do jeito que o navegador gosta. A ideia era fazer algo que:
