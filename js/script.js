@@ -1,14 +1,9 @@
-/* =======================================
-   PORTFOLIO PERSONAL - ANIMATIONS & INTERACTIONS
-======================================= */
+
+
 
 document.addEventListener('DOMContentLoaded', function() {
 
     'use strict';
-
-    /* =======================================
-       NAVIGATION MOBILE MENU
-    ======================================= */
 
     const menuToggle = document.querySelector('.menu-toggle');
     const navLinks = document.querySelector('.nav-links');
@@ -36,16 +31,13 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    /* =======================================
-       DYNAMIC NAVIGATION - Active indicator & Scroll progress
-    ======================================= */
 
     const navLinksItems = document.querySelectorAll('.nav-link');
     const navLinksContainer = document.querySelector('.nav-links');
     const navProgressBar = document.querySelector('.nav-progress-bar');
     const sections = document.querySelectorAll('section[id]');
 
-    // Function to update active indicator position
+    
     function updateActiveIndicator(activeLink) {
         if (!navLinksContainer || !activeLink) return;
 
@@ -58,25 +50,25 @@ document.addEventListener('DOMContentLoaded', function() {
         navLinksContainer.style.setProperty('--active-width', `${width}px`);
     }
 
-    // Initialize CSS custom properties for active indicator
+    
     if (navLinksContainer) {
         navLinksContainer.style.setProperty('--active-left', '4px');
         navLinksContainer.style.setProperty('--active-width', '80px');
     }
 
-    // Update active link on scroll
+    
     function updateActiveNavOnScroll() {
         const scrollY = window.pageYOffset;
         const headerHeight = document.querySelector('.header').offsetHeight;
 
-        // Update scroll progress bar
+
         if (navProgressBar) {
             const docHeight = document.documentElement.scrollHeight - window.innerHeight;
             const progress = (scrollY / docHeight) * 100;
             navProgressBar.style.width = `${progress}%`;
         }
 
-        // Find current section
+        
         let currentSection = '';
         sections.forEach(section => {
             const sectionTop = section.offsetTop - headerHeight - 100;
@@ -86,7 +78,7 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
 
-        // Update active link
+        
         navLinksItems.forEach(link => {
             link.classList.remove('active');
             if (link.getAttribute('data-section') === currentSection) {
@@ -96,26 +88,26 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Click handler for nav links
+    
     navLinksItems.forEach(link => {
         link.addEventListener('click', function(e) {
             const target = this.getAttribute('href');
             if (target && target.startsWith('#') && target !== '#') {
                 e.preventDefault();
 
-                // Remove active class from all links
+                
                 navLinksItems.forEach(l => l.classList.remove('active'));
-                // Add active class to clicked link
+                
                 this.classList.add('active');
                 updateActiveIndicator(this);
 
-                // Close mobile menu if open
+                
                 if (navLinks.classList.contains('active')) {
                     navLinks.classList.remove('active');
                     menuToggle.classList.remove('active');
                 }
 
-                // Smooth scroll
+                
                 const targetElement = document.querySelector(target);
                 if (targetElement) {
                     const headerHeight = document.querySelector('.header').offsetHeight;
@@ -130,13 +122,13 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Initialize active indicator for first link
+    
     const firstActiveLink = document.querySelector('.nav-link.active');
     if (firstActiveLink) {
         setTimeout(() => updateActiveIndicator(firstActiveLink), 100);
     }
 
-    // Update on scroll
+    
     let navTicking = false;
     window.addEventListener('scroll', function() {
         if (!navTicking) {
@@ -148,7 +140,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    // Update on resize
+    
     window.addEventListener('resize', function() {
         const activeLink = document.querySelector('.nav-link.active');
         if (activeLink) {
@@ -156,16 +148,13 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    /* =======================================
-       SECTION ANIMATIONS ON SCROLL
-    ======================================= */
-
+    
     const observerOptions = {
         threshold: 0.1,
         rootMargin: '0px 0px -50px 0px'
     };
 
-    // Animate section titles
+    
     const sectionTitles = document.querySelectorAll('.section-title');
     const titleObserver = new IntersectionObserver(function(entries) {
         entries.forEach(entry => {
@@ -200,7 +189,7 @@ document.addEventListener('DOMContentLoaded', function() {
         cardsObserver.observe(card);
     });
 
-    // Animate skill bars
+    
     const skillItems = document.querySelectorAll('.skill-item');
     const skillsObserver = new IntersectionObserver(function(entries) {
         entries.forEach(entry => {
@@ -217,11 +206,7 @@ document.addEventListener('DOMContentLoaded', function() {
         skillsObserver.observe(item);
     });
 
-    /* =======================================
-       BACKGROUND ELEMENTS FLOATING ANIMATION
-    ======================================= */
-
-    // Dynamic floating shapes with mouse interaction
+    
     const floatingShapes = document.querySelectorAll('.floating-shape');
 
     if (floatingShapes.length > 0) {
@@ -236,9 +221,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    /* =======================================
-       TYPING ANIMATION FOR HERO SUBTITLE
-    ======================================= */
 
     const typewriterElement = document.querySelector('.hero-typewriter');
 
@@ -284,9 +266,6 @@ document.addEventListener('DOMContentLoaded', function() {
         typeWriter();
     }
 
-    /* =======================================
-       SCROLL REVEAL ANIMATION
-    ======================================= */
 
     const scrollRevealElements = document.querySelectorAll('.fade-in');
 
@@ -304,10 +283,7 @@ document.addEventListener('DOMContentLoaded', function() {
         scrollRevealObserver.observe(el);
     });
 
-    /* =======================================
-       SMOOTH SCROLLING FOR ANCHOR LINKS
-       Fixed: Now properly handles mailto: links
-    ======================================= */
+    
 
     const anchorLinks = document.querySelectorAll('a[href^="#"]');
 
@@ -315,14 +291,14 @@ document.addEventListener('DOMContentLoaded', function() {
         link.addEventListener('click', function(e) {
             const target = this.getAttribute('href');
 
-            // Only handle internal anchor links (starting with #)
+            
             if (target !== '#' && target.startsWith('#')) {
                 e.preventDefault();
 
                 const targetElement = document.querySelector(target);
 
                 if (targetElement) {
-                    // Account for fixed header height
+                
                     const headerHeight = document.querySelector('.header').offsetHeight;
                     const targetPosition = targetElement.offsetTop - headerHeight;
 
@@ -331,16 +307,14 @@ document.addEventListener('DOMContentLoaded', function() {
                         behavior: 'smooth'
                     });
 
-                    // Update URL without scrolling
+                    
                     history.pushState(null, null, target);
                 }
             }
         });
     });
 
-    /* =======================================
-       BACK TO TOP BUTTON
-    ======================================= */
+
 
     const backToTopBtn = document.createElement('button');
     backToTopBtn.innerHTML = '↑';
@@ -348,7 +322,7 @@ document.addEventListener('DOMContentLoaded', function() {
     backToTopBtn.setAttribute('aria-label', 'Voltar ao topo');
     document.body.appendChild(backToTopBtn);
 
-    // Style the button
+    
     const style = document.createElement('style');
     style.textContent = `
         .back-to-top {
@@ -385,7 +359,7 @@ document.addEventListener('DOMContentLoaded', function() {
     `;
     document.head.appendChild(style);
 
-    // Show/hide button on scroll
+    
     if (backToTopBtn) {
         window.addEventListener('scroll', function() {
             if (window.pageYOffset > 300) {
@@ -395,7 +369,7 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
 
-        // Scroll to top on click
+    
         backToTopBtn.addEventListener('click', function() {
             window.scrollTo({
                 top: 0,
@@ -403,11 +377,6 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         });
     }
-
-    /* =======================================
-       CONTACT FORM SUBMISSION - Fixed
-       (No form exists now, but keeping for potential future use)
-    ======================================= */
 
     const contactForm = document.getElementById('contactForm');
 
@@ -418,17 +387,17 @@ document.addEventListener('DOMContentLoaded', function() {
             const submitBtn = this.querySelector('button[type="submit"]');
             const originalText = submitBtn.textContent;
 
-            // Show loading state
+        
             submitBtn.textContent = 'Enviando...';
             submitBtn.disabled = true;
 
-            // Simulate form submission
+            
             setTimeout(() => {
                 submitBtn.textContent = '✓ Enviado!';
                 submitBtn.style.background = '#28a745';
                 submitBtn.style.boxShadow = '0 4px 20px rgba(40, 167, 69, 0.3)';
 
-                // Reset after 3 seconds
+            
                 setTimeout(() => {
                     submitBtn.textContent = originalText;
                     submitBtn.disabled = false;
@@ -439,10 +408,6 @@ document.addEventListener('DOMContentLoaded', function() {
             }, 1500);
         });
     }
-
-    /* =======================================
-       PARALLAX EFFECT ON HEADER
-    ======================================= */
 
     const header = document.querySelector('.header');
 
@@ -460,15 +425,11 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    /* =======================================
-       RESIZE EVENT HANDLER
-    ======================================= */
-
     let resizeTimer;
     window.addEventListener('resize', function() {
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(function() {
-            // Re-center floating shapes on resize
+            
             if (floatingShapes.length > 0) {
                 floatingShapes.forEach(shape => {
                     shape.style.transform = 'translate3d(0, 0, 0)';
@@ -477,17 +438,13 @@ document.addEventListener('DOMContentLoaded', function() {
         }, 250);
     });
 
-    /* =======================================
-       PERFORMANCE: THROTTLE SCROLL
-    ======================================= */
-
     let ticking = false;
 
     function updateScrollEffects() {
-        // Parallax and other scroll-based effects
+        
         const scrollY = window.pageYOffset;
 
-        // Update background shapes position based on scroll
+        
         const floatingShapes = document.querySelectorAll('.floating-shape');
         floatingShapes.forEach((shape, index) => {
             const speed = 0.5 + (index * 0.1);
@@ -503,19 +460,14 @@ document.addEventListener('DOMContentLoaded', function() {
             ticking = true;
         }
     });
-
-    /* =======================================
-       INITIAL ANIMATION TIMELINE
-    ======================================= */
-
-    // Staggered animations on load
+    
     const staggeredElements = document.querySelectorAll('.project-card, .fade-in, .skill-item');
 
     staggeredElements.forEach((el, index) => {
         el.style.animationDelay = `${index * 0.1}s`;
     });
 
-    // Add initial animations
+    
     setTimeout(() => {
         const heroContent = document.querySelector('.hero-content');
         if (heroContent) {
@@ -532,13 +484,11 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }, 500);
 
-    /* =======================================
-       SENAI LOGO ANIMATION
-    ======================================= */
+
 
     const senaiLogo = document.querySelector('.senai-logo');
     if (senaiLogo) {
-        // Trigger entrance animation on load
+        
         if (senaiLogo.complete) {
             senaiLogo.classList.add('loaded');
         } else {
@@ -548,30 +498,23 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
-    /* =======================================
-       IMAGE LOADING - Lazy load fallback
-    ======================================= */
-
-    // Handle images that fail to load (placeholder images)
+    
+    
     document.querySelectorAll('img[loading="lazy"]').forEach(img => {
         img.addEventListener('error', function() {
-            // Create a placeholder using SVG
+            
             this.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"%3E%3Crect fill="%23a39b8b" width="400" height="300"/%3E%3Ctext x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="16" fill="%2307020d"%3EImagem n%C3%A3o encontrada%3C/text%3E%3C/svg%3E';
             this.alt = 'Imagem não disponível';
         });
     });
 
-    /* =======================================
-       KEYBOARD NAVIGATION SUPPORT
-    ======================================= */
-
-    // Ensure all interactive elements are keyboard accessible
+    
     document.querySelectorAll('.social-btn, .project-link, .btn, .nav-link').forEach(el => {
         if (!el.hasAttribute('tabindex') && el.tagName !== 'A' && el.tagName !== 'BUTTON') {
             el.setAttribute('tabindex', '0');
         }
 
-        // Add keyboard support for custom buttons (skip standard links like mailto:)
+        
         if (el.tagName !== 'A' && el.tagName !== 'BUTTON') {
             el.addEventListener('keydown', function(e) {
                 if (e.key === 'Enter' || e.key === ' ') {
@@ -580,17 +523,13 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             });
         } else if (el.tagName === 'A' && el.getAttribute('href') && (el.getAttribute('href').startsWith('mailto:') || el.getAttribute('href').includes('mail.google.com'))) {
-            // Gmail compose links open directly in new tab with pre-filled message
+            
         }
     });
 
 });
 
-/* =======================================
-   UTILITY FUNCTIONS
-======================================= */
 
-// Debounce function for scroll events
 function debounce(func, wait, immediate) {
     var timeout;
     return function() {
@@ -606,7 +545,7 @@ function debounce(func, wait, immediate) {
     };
 }
 
-// Smooth scroll to element
+
 function smoothScrollTo(element) {
     const targetPosition = element.offsetTop - 80;
     const startPosition = window.pageYOffset;
@@ -632,12 +571,10 @@ function smoothScrollTo(element) {
     requestAnimationFrame(animation);
 }
 
-/* =======================================
-   WINDOW LOAD EVENTS
-======================================= */
+
 
 window.addEventListener('load', function() {
-    // Preloader
+    
     const preloader = document.createElement('div');
     preloader.id = 'preloader';
     preloader.innerHTML = `
@@ -673,7 +610,7 @@ window.addEventListener('load', function() {
     document.head.appendChild(loaderStyle);
     document.body.appendChild(preloader);
 
-    // Remove preloader after delay
+    
     setTimeout(() => {
         const loader = document.getElementById('preloader');
         if (loader) {
@@ -686,7 +623,7 @@ window.addEventListener('load', function() {
     }, 1000);
 });
 
-// Export for potential module usage
+
 if (typeof module !== 'undefined' && module.exports) {
     module.exports = { debounce, smoothScrollTo };
 }
