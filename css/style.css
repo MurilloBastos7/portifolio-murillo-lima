@@ -1,18 +1,18 @@
 
 :root {
     /* Color Palette - from https://coolors.co/palette/07020d-5db7de-f1e9db-a39b8b-716a5c */
-    --bg-dark: #07020d;       /* Darkest - near black */
-    --accent: #4aa3c7;        /* Accent - refined cyan (better contrast) */
-    --bg-primary: #f5efe7;    /* Background - warmer cream */
-    --border-color: #b8b0a0;  /* Muted - softer beige */
-    --text-secondary: #6b6459; /* Text secondary - better readability */
+    --bg-dark: #07020d;       
+    --accent: #4aa3c7;        
+    --bg-primary: #f5efe7;    
+    --border-color: #b8b0a0;  
+    --text-secondary: #6b6459; 
 
     /* Semantic mappings */
-    --bg-secondary: #ffffff;      /* Card backgrounds */
-    --text-primary: #0d0a07;      /* Main headings - slightly warmer */
-    --text-muted: #9d9587;        /* Muted text */
-    --accent-hover: #3d8db5;      /* Accent hover - deeper */
-    --accent-light: #e8f4fa;      /* Light accent for backgrounds */
+    --bg-secondary: #ffffff;     
+    --text-primary: #0d0a07;      
+    --text-muted: #9d9587;        
+    --accent-hover: #3d8db5;      
+    --accent-light: #e8f4fa;      
     --white: #ffffff;
     --black: #000000;
 
